@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import { useAuth } from '@/hooks/useAuth';
 import CompteSidebar from '@/components/compte/CompteSidebar';
 import ComptePublic from '@/pages/compte/ComptePublic';
+import AccountSpaceChoice from '@/components/compte/AccountSpaceChoice';
 
 const MonCompte = () => {
   const navigate = useNavigate();
@@ -60,6 +61,7 @@ const MonCompte = () => {
 
           {/* Main Content */}
           <main className="flex-1 p-6 lg:p-10 relative z-0">
+            <AccountSpaceChoice />
             <Outlet />
           </main>
         </div>

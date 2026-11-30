@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/hooks/useAuth";
 import { accountRegistrationSchema } from "@/lib/account-registration";
+import AccountSpaceChoice from "@/components/compte/AccountSpaceChoice";
 
 const benefits = [
   { icon: History, title: "Achats et bordereaux", text: "Retrouvez l’historique de vos achats et les bordereaux associés." },
@@ -54,7 +55,8 @@ export default function ComptePublic() {
     <Helmet><title>Votre compte client | Le Marteau Digital</title><meta name="description" content="Votre compte client : achats, bordereaux, alertes, ordres d’achat et documents." /></Helmet>
     <Header />
     <main className="container pb-16" style={{ paddingTop: "calc(var(--header-height, var(--header-main-height, 145px)) + 2rem)" }}>
-      <h1 className="font-serif text-3xl md:text-4xl text-center mb-10">Votre compte client</h1>
+      <h1 className="font-serif text-3xl md:text-4xl text-center mb-6">Votre compte client</h1>
+      <AccountSpaceChoice />
       <section aria-label="Les avantages de votre compte" className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 border-y border-border py-8 mb-12">
         {benefits.map(({ icon: Icon, title, text }) => <div key={title}>
           <Icon className="w-6 h-6 text-brand-gold mb-3" aria-hidden="true" />
