@@ -5,6 +5,7 @@ export type SellerScenario = 'marchand' | 'succession';
 export interface SellerLot {
   id: string; reference: string; number: number | null; title: string; description: string;
   image: string; sale: string; status: SellerStatus; low: number; high: number;
+  buyerHammerCollected?: number;
   price: number | null; reserve: number | null; changed: boolean; update: string;
 }
 export const SELLER_PATH = '/vendre/suivre-mes-objets';
@@ -24,8 +25,8 @@ const source = (index: number) => {
 };
 export function getSellerLots(scenario: SellerScenario): SellerLot[] {
   const base: SellerLot[] = [
-    { ...source(0), id: 'm1', reference: '8842-01', number: 141, sale: 'noel', status: 'vendu', price: 1450, reserve: null, changed: true, update: 'Acheteur encaissé · règlement en préparation' },
-    { ...source(12), id: 'm2', reference: '8842-02', number: 142, sale: 'noel', status: 'vendu', price: 180, reserve: null, changed: false, update: 'Acheteur encaissé · règlement en préparation' },
+    { ...source(0), id: 'm1', reference: '8842-01', number: 141, sale: 'noel', status: 'vendu', price: 1450, buyerHammerCollected: 1450, reserve: null, changed: true, update: 'Acheteur encaissé · règlement en préparation' },
+    { ...source(12), id: 'm2', reference: '8842-02', number: 142, sale: 'noel', status: 'vendu', price: 180, buyerHammerCollected: 180, reserve: null, changed: false, update: 'Acheteur encaissé · règlement en préparation' },
     { title: 'Sculpture Art Déco en porcelaine', description: 'Femme agenouillée en porcelaine polychrome, sur une base à décor floral.', image: '/images/sales/2024-06-22-prestige-sculpture.jpg', low: 250, high: 400, id: 'm3', reference: '8842-03', number: 143, sale: 'noel', status: 'invendu', price: null, reserve: 250, changed: false, update: 'Dans l’attente de vos instructions' },
     { title: 'Montre de poche', description: 'Montre de poche à cadran émaillé et chiffres romains.', image: '/images/sales/668645-montre.jpg', low: 800, high: 1200, id: 'm4', reference: '8842-04', number: 51, sale: 'bijoux', status: 'programme', price: null, reserve: null, changed: true, update: 'Votre objet a rejoint le catalogue du 17 janvier' },
     { title: 'Montre ROLEX Submariner', description: 'Montre de plongée en acier, cadran noir et bracelet Oyster.', image: '', low: 8000, high: 12000, id: 'm5', reference: '8842-05', number: 52, sale: 'bijoux', status: 'programme', price: null, reserve: null, changed: false, update: 'Catalogue en préparation' },
@@ -39,6 +40,7 @@ export function getSellerLots(scenario: SellerScenario): SellerLot[] {
     return { ...object, id: `s${index + 1}`, reference: `9106-${String(index + 1).padStart(3, '0')}`,
       number: status === 'depose' ? null : index + 1, sale, status,
       price: status === 'vendu' ? Math.round(object.low * 0.85) : null,
+      buyerHammerCollected: status === 'vendu' ? Math.round(object.low * 0.85) : 0,
       reserve: status === 'invendu' ? object.low : null, changed: [0, 64].includes(index),
       update: status === 'vendu' ? 'Acheteur encaissé · règlement en préparation' : status === 'invendu' ? 'Dans l’attente de vos instructions' : status === 'programme' ? 'Votre objet est inscrit à la vente' : 'Date de vente à confirmer',
     };
@@ -48,6 +50,7 @@ export function sellerSummary(lots: SellerLot[]) {
   return { total: lots.length, sold: lots.filter(l => l.status === 'vendu' || l.status === 'regle').length,
     unsold: lots.filter(l => l.status === 'invendu').length, scheduled: lots.filter(l => l.status === 'programme').length,
     waiting: lots.filter(l => l.status === 'depose').length, changes: lots.filter(l => l.changed).length,
+    collected: lots.reduce((sum, l) => sum + (l.buyerHammerCollected ?? 0), 0),
     gross: lots.reduce((sum, l) => sum + (l.price ?? 0), 0),
     paid: lots.filter(l => l.status === 'regle').reduce((sum, l) => sum + (l.price ?? 0), 0) };
 }

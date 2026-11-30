@@ -1,5 +1,5 @@
 # Pages de démonstration
-- [ ] Ajouter « Paiement acheteurs (net vendeur) » entre Adjudications et Paiements effectués : bruts déjà encaissés affichés ; montant net en attente de la réponse du client.
+- [x] Simplifier le résumé vendeur en Total adjugés et Adjudications encaissées, au prix marteau uniquement ; supprimer la demande de net vendeur.
 - [x] Ajouter dans Compte le choix Acheteur / Vendeur, avec accès au suivi des objets confiés, sans modifier les comptes existants ; accès vérifié connecté, non connecté et sur téléphone.
 - [x] Créer « Suivre mes objets confiés » sous Vendre : exemple Mme Marchand (6 objets), présentation ordinateur, accès téléphone facultatif par QR code et scénario de succession (120 lots). Notifications simulées, aucun envoi ; publication de cette nouvelle page non demandée.
 - [x] Vérifier le code postal de démonstration, les filtres et nouveautés, les PDF et le courriel de décision sans enregistrer les choix ni modifier le compte acheteur : 35 tests réussis et parcours ordinateur/téléphone vérifiés, aucun appel d’écriture.

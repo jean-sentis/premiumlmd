@@ -3,11 +3,19 @@ import { getSellerLots, sellerSummary, filterSellerLots, isDemoPostalCode, decis
 describe('Objets confiés — démonstration', () => {
   const lots = getSellerLots('marchand');
   test('Six objets : deux vendus, un non vendu, deux programmés et un en attente', () => {
-    expect(sellerSummary(lots)).toEqual({ total: 6, sold: 2, unsold: 1, scheduled: 2, waiting: 1, changes: 2, gross: 1630, paid: 0 });
+    expect(sellerSummary(lots)).toEqual({ total: 6, sold: 2, unsold: 1, scheduled: 2, waiting: 1, changes: 2, gross: 1630, collected: 1630, paid: 0 });
   });
   test('Les adjudications sont 1 450 € et 180 €, la réserve du lot 143 est 250 €', () => {
     expect(lots.filter(l => l.status === 'vendu').map(l => l.price)).toEqual([1450, 180]);
     expect(lots.find(l => l.number === 143)?.reserve).toBe(250);
+  });
+  test('Les encaissements sont au prix marteau, indépendants du versement vendeur', () => {
+    const example = lots.map(lot => lot.id === 'm1' ? { ...lot, buyerHammerCollected: 1000 } : { ...lot, buyerHammerCollected: 0 });
+    const summary = sellerSummary(example);
+    expect(summary.gross).toBe(1630);
+    expect(summary.collected).toBe(1000);
+    expect(summary.paid).toBe(0);
+    expect(sellerSummary(example.map(({ buyerHammerCollected, ...lot }) => lot)).collected).toBe(0);
   });
   test('La succession compte 120 lots, sans données d’acheteurs', () => {
     const succession = getSellerLots('succession');
