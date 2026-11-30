@@ -14,3 +14,4 @@
 - Keep seller demonstrations isolated in `seller-demo.ts` and `/vendre/suivre-mes-objets`, with public catalogue fixtures only: postal checks are demonstrative, not authorization, and decisions never write to account or database records.
 - Generate seller QR codes locally with scenario-only public links and seller PDF statements locally marked provisional, so neither sharing nor downloads expose customer data or imply a settled net payment.
 - Track buyer hammer collections explicitly on seller demo lots, independently of seller settlement status, so sold lots are not automatically treated as collected.
+- Keep seller contact/bank details and opt-ins in scenario-local demo state with deliberately invalid banking fixtures; completion indicators check presence only, and edits never write to real profiles or subscriptions.

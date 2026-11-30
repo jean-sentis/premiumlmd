@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowRight, Bell, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Copy, Download, FileText, Gavel, Mail, Package, Search, Smartphone, Users } from 'lucide-react';
+import { ArrowRight, Bell, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleHelp, Copy, Landmark, Settings2, UserRound, Download, FileText, Gavel, Mail, Package, Search, Smartphone, Users } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import SellerProfileDialog from '@/components/seller/SellerProfileDialog';
+import { getSellerDemoProfile, sellerBankComplete, sellerContactComplete, type SellerDemoProfile } from '@/lib/seller-profile-demo';
 import SellerDecisionDialog, { copySellerText } from '@/components/seller/SellerDecisionDialog';
 import { downloadSellerStatement } from '@/lib/seller-pdf';
 import { filterSellerLots, getSellerLots, isDemoPostalCode, SELLER_EMAIL, SELLER_SALES, SELLER_STATUSES, SELLER_STATUS_CLASS, sellerMobileUrl, sellerSummary, type SellerLot, type SellerScenario } from '@/lib/seller-demo';
@@ -68,6 +70,15 @@ export default function SuivreMesObjets() {
   const [decisionLot, setDecisionLot] = useState<SellerLot | null>(null);
   const [detailLot, setDetailLot] = useState<SellerLot | null>(null);
   const [documents, setDocuments] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [profiles, setProfiles] = useState<Record<SellerScenario, SellerDemoProfile>>(() => ({ marchand: getSellerDemoProfile('marchand'), succession: getSellerDemoProfile('succession') }));
+  const profile = profiles[scenario];
+  const profileIndicators = [
+    { label: 'Mes coordonnées', icon: UserRound, active: sellerContactComplete(profile), state: sellerContactComplete(profile) ? 'Complètes' : 'À compléter' },
+    { label: 'Coordonnées bancaires', icon: Landmark, active: sellerBankComplete(profile), state: sellerBankComplete(profile) ? 'Renseignées' : 'À compléter' },
+    { label: 'Indivisions', icon: Users, active: profile.indivision, state: profile.indivision ? 'Oui' : 'Non' },
+    { label: 'Newsletter', icon: Mail, active: profile.newsletter, state: profile.newsletter ? 'Inscrite' : 'Non inscrite' },
+  ];
   const lots = useMemo(() => getSellerLots(scenario), [scenario]);
   const summary = sellerSummary(lots);
   const filtered = filterSellerLots(lots, query, status, changesOnly);
@@ -75,7 +86,7 @@ export default function SuivreMesObjets() {
   const requisition = scenario === 'marchand' ? '8842' : '9106';
   const mobileUrl = sellerMobileUrl('https://sur-mesure-lmd.lovable.app', scenario);
   const changeScenario = (value: SellerScenario) => {
-    setParams({ exemple: value }); setEntered(hasOpened(value)); setQuery(''); setStatus('tous'); setChangesOnly(false); setDocuments(false); setPostal(''); setPostalError(false); setSms(false); setEmail(false); setNotificationSaved(false);
+    setProfileOpen(false); setParams({ exemple: value }); setEntered(hasOpened(value)); setQuery(''); setStatus('tous'); setChangesOnly(false); setDocuments(false); setPostal(''); setPostalError(false); setSms(false); setEmail(false); setNotificationSaved(false);
   };
   const enter = () => { if (hasOpened(scenario)) setEntered(true); else setPostalOpen(true); };
   const showAll = () => { setStatus('tous'); setChangesOnly(false); setDocuments(false); setQuery(''); };
@@ -91,6 +102,7 @@ export default function SuivreMesObjets() {
       <aside className="seller-wall lg:w-64 shrink-0 p-5 lg:p-6">
         <div className="lg:sticky seller-sidebar-top"><p className="text-sm opacity-70">Mon espace vendeur</p><h2 className="font-serif text-2xl mt-2">{name}</h2><p className="text-sm opacity-70 mt-2">Réquisition {requisition}</p>
           <nav className="flex flex-wrap lg:flex-col gap-1 mt-7" aria-label="Espace vendeur"><Button variant="ghost" className={`seller-wall-button ${!changesOnly && !documents && status === 'tous' ? 'seller-wall-active' : ''}`} onClick={showAll}><Package />Mes objets<span className="ml-auto">{summary.total}</span></Button><Button variant="ghost" className={`seller-wall-button ${changesOnly ? 'seller-wall-active' : ''}`} onClick={() => { setChangesOnly(true); setStatus('tous'); setDocuments(false); setQuery(''); }}><Bell />Nouveautés<span className="ml-auto">{summary.changes}</span></Button><Button variant="ghost" className={`seller-wall-button ${status === 'invendu' ? 'seller-wall-active' : ''}`} onClick={() => { setStatus('invendu'); setChangesOnly(false); setDocuments(false); setQuery(''); }}><CircleHelp />Mes décisions<span className="ml-auto">{summary.unsold}</span></Button><Button variant="ghost" className={`seller-wall-button ${documents ? 'seller-wall-active' : ''}`} onClick={() => { showAll(); setDocuments(true); }}><FileText />Mes règlements</Button></nav>
+          <nav className="border-t border-current/20 pt-5 mt-5 flex flex-col gap-1" aria-label="Paramètres vendeur"><Button variant="ghost" className="seller-wall-button" onClick={() => setProfileOpen(true)}><Settings2 />Mes paramètres<ChevronRight className="ml-auto" /></Button>{profileIndicators.map(({ label, icon: Icon, active, state }) => <Button key={label} variant="ghost" className={`seller-wall-button h-auto whitespace-normal ${active ? 'seller-wall-active' : 'opacity-70'}`} onClick={() => setProfileOpen(true)} aria-label={`${label} : ${state}`} title={state}><Icon className="shrink-0" /><span className="text-left flex-1">{label}</span>{active ? <Check className="w-4 h-4 shrink-0" /> : <Circle className="w-4 h-4 shrink-0" />}</Button>)}</nav>
           <div className="border-t border-current/20 pt-6 mt-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-5"><div><p className="text-sm opacity-70">Total adjugés</p><p className="text-xl font-semibold mt-1">{money(summary.gross)}</p></div><div><p className="text-sm opacity-70">Adjudications encaissées</p><p className="text-xl font-semibold mt-1">{money(summary.collected)}</p></div><div><p className="text-sm opacity-70">Versements effectués</p><p className="text-xl font-semibold mt-1">{money(summary.paid)}</p></div></div><div className="border-t border-current/20 pt-5 mt-5 hidden lg:block"><CalendarDays className="w-5 h-5 mb-3" /><p className="text-sm">Prochain règlement</p><p className="font-semibold mt-1">Vers le 12 janvier</p><p className="text-sm opacity-70 mt-4">Prochaine vente</p><p className="text-sm mt-1">17 janvier 2026</p></div>
         </div>
       </aside>
@@ -114,6 +126,7 @@ export default function SuivreMesObjets() {
     <Dialog open={qrOpen} onOpenChange={setQrOpen}><DialogContent className="seller-dialog max-w-md"><DialogTitle>Voir sur mon téléphone</DialogTitle><DialogDescription>Ouvrir le même exemple : {scenario === 'marchand' ? 'Mme Marchand · 6 objets' : 'Indivision · 120 lots'}.</DialogDescription><div className="seller-qr mx-auto p-4 rounded-lg"><QRCodeSVG value={mobileUrl} size={220} marginSize={2} level="M" /></div><p className="text-sm text-center text-muted-foreground">Code postal de l’exemple : 20000</p><a href={mobileUrl} className="text-sm break-all underline">{mobileUrl}</a><Button variant="outline" onClick={() => copySellerText(mobileUrl)}><Copy />Copier le lien</Button></DialogContent></Dialog>
     <Dialog open={notificationsOpen} onOpenChange={setNotificationsOpen}><DialogContent className="seller-dialog max-w-md"><DialogTitle>Être prévenu quand il y a du nouveau</DialogTitle><DialogDescription>Les coordonnées sont déjà connues de l’étude.</DialogDescription><div className="flex justify-between items-center border-b border-border py-3"><Label htmlFor="notify-email" className="text-base">Par mail</Label><Switch id="notify-email" checked={email} onCheckedChange={setEmail} /></div><div className="flex justify-between items-center border-b border-border py-3"><Label htmlFor="notify-sms" className="text-base">Par SMS</Label><Switch id="notify-sms" checked={sms} onCheckedChange={setSms} /></div><p className="text-sm text-muted-foreground">Démonstration : aucun SMS ni courriel n’est envoyé. Ces préférences restent uniquement sur cette page.</p><Button onClick={() => { setNotificationSaved(true); setNotificationsOpen(false); }}><Check />Confirmer dans l’exemple</Button></DialogContent></Dialog>
     <Dialog open={!!detailLot} onOpenChange={open => { if (!open) setDetailLot(null); }}><DialogContent className="seller-dialog"><DialogTitle>{detailLot?.title}</DialogTitle><DialogDescription>Réf. {detailLot?.reference} · {detailLot?.number ? `Lot ${detailLot.number}` : 'Non programmé'}</DialogDescription>{detailLot && <><img src={detailLot.image || rolexImage} alt={detailLot.title} className="w-full h-64 object-contain bg-background" /><p>{detailLot.description}</p><span className={`seller-status ${SELLER_STATUS_CLASS[detailLot.status]}`}>{SELLER_STATUSES[detailLot.status]}</span><p>{detailLot.update}</p><p className="text-sm">Estimation : {money(detailLot.low)} – {money(detailLot.high)}</p>{detailLot.price !== null && <p>Adjudication : <strong>{money(detailLot.price)}</strong></p>}{detailLot.status === 'invendu' && <Button onClick={() => { setDetailLot(null); setDecisionLot(detailLot); }}>Mon choix<ArrowRight /></Button>}</>}</DialogContent></Dialog>
+    <SellerProfileDialog open={profileOpen} onClose={() => setProfileOpen(false)} profile={profile} onSave={value => setProfiles(previous => ({ ...previous, [scenario]: value }))} />
     <SellerDecisionDialog lot={decisionLot} name={name} requisition={requisition} onClose={() => setDecisionLot(null)} />
   </div>;
 }
