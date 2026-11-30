@@ -1,9 +1,15 @@
 import { describe, expect, test } from 'bun:test';
-import { getSellerLots, sellerSummary, filterSellerLots, isDemoPostalCode, decisionIsValid, buildSellerEmail, sellerMobileUrl } from '../src/lib/seller-demo';
+import { getSellerLots, sellerSummary, filterSellerLots, isDemoPostalCode, decisionIsValid, buildSellerEmail, sellerMobileUrl, SELLER_STATUS_CLASS } from '../src/lib/seller-demo';
 describe('Objets confiés — démonstration', () => {
   const lots = getSellerLots('marchand');
   test('Six objets : deux vendus, un non vendu, deux programmés et un en attente', () => {
     expect(sellerSummary(lots)).toEqual({ total: 6, sold: 2, unsold: 1, scheduled: 2, waiting: 1, changes: 2, gross: 1630, collected: 1630, paid: 0 });
+  });
+  test('Chaque état possède une classe de cartouche littérale pour que Tailwind la conserve', () => {
+    expect(SELLER_STATUS_CLASS).toEqual({
+      depose: 'seller-status-depose', programme: 'seller-status-programme', vendu: 'seller-status-vendu',
+      invendu: 'seller-status-invendu', regle: 'seller-status-regle',
+    });
   });
   test('Les adjudications sont 1 450 € et 180 €, la réserve du lot 143 est 250 €', () => {
     expect(lots.filter(l => l.status === 'vendu').map(l => l.price)).toEqual([1450, 180]);

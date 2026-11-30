@@ -13,6 +13,11 @@ export const SELLER_EMAIL = 'echange-vendeur@douzepages.example';
 export const SELLER_STATUSES: Record<SellerStatus, string> = {
   depose: 'Déposé', programme: 'Programmé', vendu: 'Vendu', invendu: 'Non vendu', regle: 'Réglé',
 };
+// Les noms de classes doivent rester littéraux pour que Tailwind les conserve dans le CSS livré.
+export const SELLER_STATUS_CLASS: Record<SellerStatus, string> = {
+  depose: 'seller-status-depose', programme: 'seller-status-programme', vendu: 'seller-status-vendu',
+  invendu: 'seller-status-invendu', regle: 'seller-status-regle',
+};
 export const SELLER_SALES = [
   { id: 'noel', title: 'Vente de Noël', date: '13 décembre 2025', payment: 'Vers le 12 janvier 2026' },
   { id: 'bijoux', title: 'Bijoux, montres & accessoires de luxe', date: '17 janvier 2026', payment: null },
