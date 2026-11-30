@@ -187,8 +187,8 @@ const CompteSidebar = () => {
   const buyerStatusColor = isFullBuyer ? 'text-green-500' : 'text-orange-400';
 
   return (
-    <aside className="w-64 bg-transparent flex-shrink-0 hidden lg:block pt-[50px]">
-      <div className="sticky top-[calc(var(--header-sticky-top,198px)+50px)] pb-2 bg-slate-900"> 
+    <aside className="w-64 bg-transparent flex-shrink-0 hidden lg:block pt-[164px]">
+      <div className="sticky top-[calc(var(--header-sticky-top,198px)+164px)] pb-2 bg-slate-900"> 
         <Section title="Mon espace" defaultOpen={true}>
           <NavLink
             to="/compte/profil"
