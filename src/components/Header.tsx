@@ -94,6 +94,9 @@ const vendreSubMenu = [{
 }, {
   to: "/vendre/inventaire-domicile",
   label: "Inventaire à domicile"
+}, {
+  to: "/vendre/suivre-mes-objets",
+  label: "Suivre mes objets confiés"
 }];
 const aproposSubMenu = [{
   to: "/la-maison",

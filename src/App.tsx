@@ -52,6 +52,7 @@ import AfterSaleLotDetail from "./pages/acheter/AfterSaleLotDetail";
 import InventaireDomicile from "./pages/vendre/InventaireDomicile";
 import EstimationEnLigne from "./pages/vendre/EstimationEnLigne";
 import GuideVendeur from "./pages/vendre/GuideVendeur";
+import SuivreMesObjets from "./pages/vendre/SuivreMesObjets";
 import TestShadows from "./pages/TestShadows";
 import Paiement from "./pages/Paiement";
 
@@ -152,6 +153,7 @@ const App = () => (
                 <Route path="/vendre/inventaire-domicile" element={<InventaireDomicile />} />
                 <Route path="/vendre/estimation-en-ligne" element={<EstimationEnLigne />} />
                 <Route path="/vendre/guide" element={<GuideVendeur />} />
+                <Route path="/vendre/suivre-mes-objets" element={<SuivreMesObjets />} />
                 
                 {/* Routes Mon Compte */}
                 {/* Route /compte/services supprimée */}

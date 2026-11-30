@@ -14,7 +14,7 @@ const FloatingPlanningButton = () => {
   const location = useLocation();
 
   // Ne pas afficher sur les pages /compte
-  if (location.pathname.startsWith('/compte')) {
+  if (location.pathname.startsWith('/compte') || location.pathname === '/vendre/suivre-mes-objets') {
     return null;
   }
 

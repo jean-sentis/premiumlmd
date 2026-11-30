@@ -4,11 +4,27 @@
 
 @layer base {
   :root {
+    --seller-wall: 213 52% 18%;
+    --seller-wall-foreground: 0 0% 100%;
+    --seller-positive: 153 42% 28%;
+    --seller-positive-background: 150 30% 95%;
+    --seller-notice: 36 78% 30%;
+    --seller-notice-background: 40 70% 95%;
+    --seller-new: 213 52% 30%;
+    --seller-new-background: 210 45% 96%;
+    --seller-qr-background: 0 0% 100%;
     --prototype-background: 0 0% 34%;
     --prototype-foreground: 0 0% 100%;
     --prototype-border: 0 0% 23%;
   }
   .dark {
+    --seller-wall: 213 52% 13%;
+    --seller-positive: 153 40% 70%;
+    --seller-positive-background: 153 25% 15%;
+    --seller-notice: 40 70% 70%;
+    --seller-notice-background: 36 25% 16%;
+    --seller-new: 210 60% 75%;
+    --seller-new-background: 213 28% 15%;
     --prototype-background: 0 0% 34%;
     --prototype-foreground: 0 0% 100%;
     --prototype-border: 0 0% 65%;
@@ -16,6 +32,31 @@
 }
 
 @layer components {
+  .seller-page { letter-spacing: 0; }
+  .seller-page h1, .seller-page h2 { letter-spacing: 0; }
+  .seller-header-spacer { height: var(--header-main-height, 180px); }
+  .seller-sidebar-top { top: calc(var(--header-main-height, 180px) + 24px); }
+  .seller-wall { background: hsl(var(--seller-wall)); color: hsl(var(--seller-wall-foreground)); }
+  .seller-wall-button { justify-content: flex-start; color: inherit; min-height: 44px; }
+  .seller-wall-button:hover, .seller-wall-active { background: hsl(var(--seller-wall-foreground) / .12); color: inherit; }
+  .seller-new { color: hsl(var(--seller-new)); }
+  .seller-updated { background: hsl(var(--seller-new-background)); border-left: 3px solid hsl(var(--seller-new)); }
+  .seller-update-band { background: hsl(var(--seller-new-background)); color: hsl(var(--seller-new)); }
+  .seller-status { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 9px; border-radius: 4px; font-size: 14px; font-weight: 600; background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+  .seller-status-vendu, .seller-status-regle { background: hsl(var(--seller-positive-background)); color: hsl(var(--seller-positive)); }
+  .seller-status-invendu { background: hsl(var(--seller-notice-background)); color: hsl(var(--seller-notice)); }
+  .seller-status-programme { background: hsl(var(--seller-new-background)); color: hsl(var(--seller-new)); }
+  .seller-dialog { max-height: 88dvh; overflow-y: auto; width: calc(100% - 32px); z-index: 160; letter-spacing: 0; }
+  .seller-dialog + * { letter-spacing: 0; }
+  .seller-qr { background: hsl(var(--seller-qr-background)); }
+  @media (max-width: 1023px) {
+    .seller-wall { padding: 16px; }
+    .seller-wall h2 { font-size: 20px; margin-top: 4px; }
+    .seller-wall nav { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .seller-wall-button { padding: 8px; min-width: 0; }
+    .seller-wall nav + div { display: none; }
+  }
+  @media (min-width: 768px) { .seller-columns { grid-template-columns: minmax(200px, 2.2fr) minmax(120px, 1fr) minmax(100px, .8fr) minmax(95px, .7fr) 90px; } }
   .sale-unavailable[aria-disabled="true"] {
     filter: grayscale(1);
     opacity: 0.65;

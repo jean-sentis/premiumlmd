@@ -10,3 +10,5 @@
 - Keep explicit demo withdrawals in `demo-publication.ts` and filter public sale lists with it; never delete sale or lot records to hide examples, so account histories and settled transactions remain intact.
 - Render the signed-out `/compte` entry with `ComptePublic`, reusing the existing auth provider and profiles; keep signed-in account sections and their access checks intact.
 - Use `DemoPhone` and `InactiveSocial` for illustrative contacts and social content, so the demo cannot accidentally call a real number or open a fictitious account.
+- Keep seller demonstrations isolated in `seller-demo.ts` and `/vendre/suivre-mes-objets`, with public catalogue fixtures only: postal checks are demonstrative, not authorization, and decisions never write to account or database records.
+- Generate seller QR codes locally with scenario-only public links and seller PDF statements locally marked provisional, so neither sharing nor downloads expose customer data or imply a settled net payment.
