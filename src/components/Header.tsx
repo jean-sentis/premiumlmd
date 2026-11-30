@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/s
 import { usePlanning } from "@/contexts/PlanningContext";
 import { Button } from "@/components/ui/button";
 import { isIncompleteSpecialty } from "@/lib/prototype-pages";
+import { SELLER_PATH } from "@/lib/seller-demo";
 
 // Badge de comptage
 const ActionBadge = ({
@@ -105,7 +106,11 @@ const aproposSubMenu = [{
   to: "/aventures-encheres",
   label: "Aventures d'enchères"
 }];
-type MenuType = "acheter" | "vendre" | "specialites" | "apropos" | null;
+const compteSubMenu = [
+  { to: "/compte", label: "Acheteur" },
+  { to: SELLER_PATH, label: "Vendeur" }
+];
+type MenuType = "acheter" | "vendre" | "specialites" | "apropos" | "compte" | null;
 const Header = ({
   showLogo = true,
   isFixed = true
@@ -133,6 +138,7 @@ const Header = ({
   // Menu juste "coché" (mise en évidence) selon la route
   const highlightMenu: MenuType = (() => {
     const p = location.pathname;
+    if (p.startsWith("/compte") || p === SELLER_PATH) return "compte";
     if (p.startsWith("/acheter") || p.startsWith("/vente") || p.startsWith("/calendrier")) return "acheter";
     if (p.startsWith("/vendre")) return "vendre";
     if (p.startsWith("/specialites")) return "specialites";
@@ -358,11 +364,17 @@ const Header = ({
             </Link>
 
             {/* Compte - dans le menu */}
-            <Link to="/compte" className="font-sans text-[13px] font-medium tracking-tight uppercase px-4 py-2.5 text-gray-700 hover:text-[hsl(var(--brand-primary))] transition-colors flex items-center gap-2" onMouseEnter={() => setHoverMenu(null)} title="Mon compte">
+            <div className="relative" onMouseEnter={() => handleMenuEnter("compte")}>
+            <Button variant="ghost" onClick={() => setHoverMenu(activeMenu === "compte" ? null : "compte")} onFocus={() => handleMenuEnter("compte")} onKeyDown={(event) => { if (event.key === "Escape") setHoverMenu(null); }} aria-expanded={activeMenu === "compte"} aria-controls="compte-submenu" className="font-sans text-[13px] font-medium tracking-normal uppercase px-4 py-2.5 h-auto text-foreground hover:text-brand-primary hover:bg-transparent transition-colors flex items-center gap-2" title="Mon compte">
               <User size={14} />
               <span>Compte</span>
               <ActionBadge count={actionCounts.purchaseOrders + actionCounts.phoneBids + actionCounts.alertsWithResults} />
-            </Link>
+              {(highlightMenu === "compte" || activeMenu === "compte") && <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-brand-secondary" />}
+            </Button>
+            {activeMenu === "compte" && <nav id="compte-submenu" aria-label="Espaces du compte" className="absolute right-0 top-full z-[110] min-w-40 bg-background border border-border rounded-sm py-2 shadow-sm" onMouseEnter={() => handleMenuEnter("compte")} onMouseLeave={handleMenuLeave}>
+              {compteSubMenu.map(item => <Link key={item.to} to={item.to} aria-current={location.pathname === item.to ? "page" : undefined} className="block px-4 py-2 text-sm text-foreground hover:bg-muted hover:text-brand-primary focus-visible:bg-muted">{item.label}</Link>)}
+            </nav>}
+            </div>
           </nav>
 
           {/* Bloc droite desktop - Estimation gratuite + Calendrier empilés */}
@@ -472,13 +484,16 @@ const Header = ({
                   </SheetClose>
 
                   {/* Mon Compte */}
-                  <SheetClose asChild>
-                    <Link to="/compte" className="font-sans text-xs font-medium tracking-tight uppercase py-3 flex items-center gap-2 text-[hsl(var(--brand-primary))]">
+                  <div className="border-t border-border pt-3">
+                    <span className="font-sans text-xs font-medium uppercase flex items-center gap-2 mb-2 text-brand-primary">
                       <User size={14} />
-                      Mon compte
+                      Compte
                       <ActionBadge count={actionCounts.purchaseOrders + actionCounts.phoneBids + actionCounts.alertsWithResults} />
-                    </Link>
-                  </SheetClose>
+                    </span>
+                    {compteSubMenu.map(item => <SheetClose asChild key={item.to}>
+                      <Link to={item.to} className="block text-sm py-1.5 pl-4 text-muted-foreground hover:text-brand-primary transition-colors">{item.label}</Link>
+                    </SheetClose>)}
+                  </div>
                 </nav>
               </div>
             </SheetContent>
@@ -558,7 +573,7 @@ const Header = ({
 
         {/* Sous-menu horizontal - Autres menus (sans images) */}
         <AnimatePresence>
-          {activeMenu && activeMenu !== "specialites" && <motion.div initial={{
+          {activeMenu && activeMenu !== "specialites" && activeMenu !== "compte" && <motion.div initial={{
         opacity: 0,
         y: -20
       }} animate={{

@@ -1,4 +1,5 @@
 # Pages de démonstration
+- [x] Déplacer les accès Acheteur / Vendeur dans le sous-menu Compte et retirer les boutons dédiés des pages du compte.
 - [x] Remonter Mes coordonnées en tête du menu vendeur, retirer Paramètres et reprendre le fond sombre et les repères verts/orange du menu acheteur.
 - [x] Ajouter les paramètres fictifs complets de Mme Marchand avec IBAN, Indivisions décoché, newsletter facultative et repères allumés/éteints dans le menu sombre ; modifications et isolation des deux scénarios vérifiées sur ordinateur et téléphone, 16 tests réussis.
 - [x] Simplifier le résumé vendeur en Total adjugés et Adjudications encaissées, au prix marteau uniquement ; supprimer la demande de net vendeur.
