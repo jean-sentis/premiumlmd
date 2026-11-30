@@ -15,3 +15,4 @@
 - Generate seller QR codes locally with scenario-only links on the current site's origin, never a hardcoded deployment, and seller PDF statements locally marked provisional, so sharing stays on the viewed version without exposing customer data or implying a settled net payment.
 - Track buyer hammer collections explicitly on seller demo lots, independently of seller settlement status, so sold lots are not automatically treated as collected.
 - Keep seller contact/bank details and opt-ins in scenario-local demo state with deliberately invalid banking fixtures; completion indicators check presence only, and edits never write to real profiles or subscriptions.
+- Keep seller demo postal typing timing in `seller-postal-demo.ts` with focused tests; cancel automatic typing on manual input or dialog closure so it never overwrites user edits.

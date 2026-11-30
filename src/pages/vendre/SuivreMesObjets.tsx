@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { QRCodeSVG } from 'qrcode.react';
@@ -16,6 +16,7 @@ import SellerDecisionDialog, { copySellerText } from '@/components/seller/Seller
 import { downloadSellerStatement } from '@/lib/seller-pdf';
 import { filterSellerLots, getSellerLots, isDemoPostalCode, SELLER_EMAIL, SELLER_SALES, SELLER_STATUSES, SELLER_STATUS_CLASS, sellerMobileUrl, sellerSummary, type SellerLot, type SellerScenario } from '@/lib/seller-demo';
 import rolexImage from '@/assets/rolex-montre.png';
+import { sellerPostalAtElapsed } from '@/lib/seller-postal-demo';
 
 const money = (value: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value);
 const sessionKey = (scenario: SellerScenario) => `seller-demo-postal-${scenario}`;
@@ -59,6 +60,21 @@ export default function SuivreMesObjets() {
   const [postalOpen, setPostalOpen] = useState(false);
   const [postal, setPostal] = useState('');
   const [postalError, setPostalError] = useState(false);
+  const postalEdited = useRef(false);
+  useEffect(() => {
+    if (!postalOpen) return;
+    setPostal('');
+    setPostalError(false);
+    postalEdited.current = false;
+    const started = performance.now();
+    const timer = window.setInterval(() => {
+      if (postalEdited.current) { window.clearInterval(timer); return; }
+      const elapsed = performance.now() - started;
+      setPostal(sellerPostalAtElapsed(elapsed));
+      if (elapsed >= 2600) window.clearInterval(timer);
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [postalOpen, scenario]);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('tous');
   const [changesOnly, setChangesOnly] = useState(false);
@@ -128,7 +144,7 @@ export default function SuivreMesObjets() {
       </main>
     </div>}
     <Footer />
-    <Dialog open={postalOpen} onOpenChange={setPostalOpen}><DialogContent className="seller-dialog max-w-md"><DialogTitle>Votre code postal</DialogTitle><DialogDescription>Première ouverture de l’exemple {scenario === 'marchand' ? 'de Mme Marchand' : 'de l’indivision'}. Adresse de démonstration : 10 Cours Napoléon, 20000 Ajaccio.</DialogDescription><form className="space-y-4" onSubmit={e => { e.preventDefault(); if (!isDemoPostalCode(postal)) { setPostalError(true); return; } try { sessionStorage.setItem(sessionKey(scenario), 'verified'); } catch { /* Démonstration accessible sans stockage. */ } setEntered(true); setPostalOpen(false); setPostalError(false); }}><Label htmlFor="postal-code">Code postal</Label><Input id="postal-code" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={postal} onChange={e => setPostal(e.target.value)} aria-invalid={postalError} />{postalError && <p role="alert" className="text-destructive text-sm">Ce code postal ne correspond pas à celui de l’exemple.</p>}<Button type="submit" className="w-full">Ouvrir mon suivi<ArrowRight /></Button></form><p className="text-sm text-muted-foreground">Accès fictif : aucune donnée vendeur réelle n’est consultée.</p></DialogContent></Dialog>
+    <Dialog open={postalOpen} onOpenChange={setPostalOpen}><DialogContent className="seller-dialog max-w-md"><DialogTitle>Votre code postal</DialogTitle><DialogDescription>Première ouverture de l’exemple {scenario === 'marchand' ? 'de Mme Marchand' : 'de l’indivision'}. Adresse de démonstration : 10 Cours Napoléon, 20000 Ajaccio.</DialogDescription><form className="space-y-4" onSubmit={e => { e.preventDefault(); if (!isDemoPostalCode(postal.replace(/\s/g, ''))) { setPostalError(true); return; } try { sessionStorage.setItem(sessionKey(scenario), 'verified'); } catch { /* Démonstration accessible sans stockage. */ } setEntered(true); setPostalOpen(false); setPostalError(false); }}><Label htmlFor="postal-code">Code postal</Label><Input id="postal-code" inputMode="numeric" autoComplete="off" maxLength={6} value={postal} onChange={e => { postalEdited.current = true; setPostal(e.target.value); }} aria-invalid={postalError} />{postalError && <p role="alert" className="text-destructive text-sm">Ce code postal ne correspond pas à celui de l’exemple.</p>}<Button type="submit" className="w-full">Ouvrir mon suivi<ArrowRight /></Button></form><p className="text-sm text-muted-foreground">Accès fictif : aucune donnée vendeur réelle n’est consultée.</p></DialogContent></Dialog>
     <Dialog open={qrOpen} onOpenChange={setQrOpen}><DialogContent className="seller-dialog max-w-md"><DialogTitle>Voir sur mon téléphone</DialogTitle><DialogDescription>Ouvrir le même exemple : {scenario === 'marchand' ? 'Mme Marchand · 6 objets' : 'Indivision · 120 lots'}.</DialogDescription><div className="seller-qr mx-auto p-4 rounded-lg"><QRCodeSVG value={mobileUrl} size={220} marginSize={2} level="M" /></div><p className="text-sm text-center text-muted-foreground">Code postal de l’exemple : 20000</p><a href={mobileUrl} className="text-sm break-all underline">{mobileUrl}</a><Button variant="outline" onClick={() => copySellerText(mobileUrl)}><Copy />Copier le lien</Button></DialogContent></Dialog>
     <Dialog open={notificationsOpen} onOpenChange={setNotificationsOpen}><DialogContent className="seller-dialog max-w-md"><DialogTitle>Être prévenu quand il y a du nouveau</DialogTitle><DialogDescription>Les coordonnées sont déjà connues de l’étude.</DialogDescription><div className="flex justify-between items-center border-b border-border py-3"><Label htmlFor="notify-email" className="text-base">Par mail</Label><Switch id="notify-email" checked={email} onCheckedChange={setEmail} /></div><div className="flex justify-between items-center border-b border-border py-3"><Label htmlFor="notify-sms" className="text-base">Par SMS</Label><Switch id="notify-sms" checked={sms} onCheckedChange={setSms} /></div><p className="text-sm text-muted-foreground">Démonstration : aucun SMS ni courriel n’est envoyé. Ces préférences restent uniquement sur cette page.</p><Button onClick={() => { setNotificationSaved(true); setNotificationsOpen(false); }}><Check />Confirmer dans l’exemple</Button></DialogContent></Dialog>
     <Dialog open={!!detailLot} onOpenChange={open => { if (!open) setDetailLot(null); }}><DialogContent className="seller-dialog"><DialogTitle>{detailLot?.title}</DialogTitle><DialogDescription>Réf. {detailLot?.reference} · {detailLot?.number ? `Lot ${detailLot.number}` : 'Non programmé'}</DialogDescription>{detailLot && <><img src={detailLot.image || rolexImage} alt={detailLot.title} className="w-full h-64 object-contain bg-background" /><p>{detailLot.description}</p><span className={`seller-status ${SELLER_STATUS_CLASS[detailLot.status]}`}>{SELLER_STATUSES[detailLot.status]}</span><p>{detailLot.update}</p><p className="text-sm">Estimation : {money(detailLot.low)} – {money(detailLot.high)}</p>{detailLot.price !== null && <p>Adjudication : <strong>{money(detailLot.price)}</strong></p>}{detailLot.status === 'invendu' && <Button onClick={() => { setDetailLot(null); setDecisionLot(detailLot); }}>Mon choix<ArrowRight /></Button>}</>}</DialogContent></Dialog>
