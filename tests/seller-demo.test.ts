@@ -46,4 +46,8 @@ describe('Objets confiés — démonstration', () => {
     expect(email.body).toContain('Ma question : Quelle prochaine vente ?'); expect(email.body).toContain('Hélène Marchand\nDate : 3 janvier 2026');
   });
   test('Le QR code ouvre le même scénario, sans code postal ni donnée privée dans le lien', () => expect(sellerMobileUrl('https://sur-mesure-lmd.lovable.app', 'succession')).toBe('https://sur-mesure-lmd.lovable.app/vendre/suivre-mes-objets?exemple=succession'));
+  test('Le lien téléphone reste sur le site consulté, y compris en aperçu', () => {
+    expect(sellerMobileUrl('https://id-preview--094b38f1-ba25-434a-9583-d79f9dc77a22.lovable.app', 'marchand')).toBe('https://id-preview--094b38f1-ba25-434a-9583-d79f9dc77a22.lovable.app/vendre/suivre-mes-objets?exemple=marchand');
+    expect(sellerMobileUrl('https://sur-mesure.lemarteaudigital.fr', 'succession')).toBe('https://sur-mesure.lemarteaudigital.fr/vendre/suivre-mes-objets?exemple=succession');
+  });
 });

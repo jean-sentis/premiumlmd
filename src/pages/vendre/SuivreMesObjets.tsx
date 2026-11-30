@@ -84,7 +84,7 @@ export default function SuivreMesObjets() {
   const filtered = filterSellerLots(lots, query, status, changesOnly);
   const name = scenario === 'marchand' ? 'Hélène Marchand' : 'Indivision Marchand';
   const requisition = scenario === 'marchand' ? '8842' : '9106';
-  const mobileUrl = sellerMobileUrl('https://sur-mesure-lmd.lovable.app', scenario);
+  const mobileUrl = sellerMobileUrl(window.location.origin, scenario);
   const changeScenario = (value: SellerScenario) => {
     setProfileOpen(false); setParams({ exemple: value }); setEntered(hasOpened(value)); setQuery(''); setStatus('tous'); setChangesOnly(false); setDocuments(false); setPostal(''); setPostalError(false); setSms(false); setEmail(false); setNotificationSaved(false);
   };

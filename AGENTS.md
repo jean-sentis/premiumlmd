@@ -12,6 +12,6 @@
 - Keep buyer/seller entry links in the shared Header's Compte submenu on desktop and mobile, not in standalone account-page buttons; seller access stays linked to the isolated demonstration so navigation never changes account privileges.
 - Use `DemoPhone` and `InactiveSocial` for illustrative contacts and social content, so the demo cannot accidentally call a real number or open a fictitious account.
 - Keep seller demonstrations isolated in `seller-demo.ts` and `/vendre/suivre-mes-objets`, with public catalogue fixtures only: postal checks are demonstrative, not authorization, and decisions never write to account or database records.
-- Generate seller QR codes locally with scenario-only public links and seller PDF statements locally marked provisional, so neither sharing nor downloads expose customer data or imply a settled net payment.
+- Generate seller QR codes locally with scenario-only links on the current site's origin, never a hardcoded deployment, and seller PDF statements locally marked provisional, so sharing stays on the viewed version without exposing customer data or implying a settled net payment.
 - Track buyer hammer collections explicitly on seller demo lots, independently of seller settlement status, so sold lots are not automatically treated as collected.
 - Keep seller contact/bank details and opt-ins in scenario-local demo state with deliberately invalid banking fixtures; completion indicators check presence only, and edits never write to real profiles or subscriptions.

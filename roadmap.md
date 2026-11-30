@@ -1,4 +1,5 @@
 # Pages de démonstration
+- [x] Corriger la destination du QR code vendeur : lien vers le site consulté plutôt que la version publiée antérieure ; deux scénarios ouverts sur téléphone après code postal, 13 tests réussis.
 - [x] Déplacer les accès Acheteur / Vendeur dans le sous-menu Compte et retirer les boutons dédiés des pages du compte.
 - [x] Remonter Mes coordonnées en tête du menu vendeur, retirer Paramètres et reprendre le fond sombre et les repères verts/orange du menu acheteur.
 - [x] Ajouter les paramètres fictifs complets de Mme Marchand avec IBAN, Indivisions décoché, newsletter facultative et repères allumés/éteints dans le menu sombre ; modifications et isolation des deux scénarios vérifiées sur ordinateur et téléphone, 16 tests réussis.
