@@ -9,7 +9,7 @@ describe('Objets confiés — démonstration', () => {
     expect(lots.filter(l => l.status === 'vendu').map(l => l.price)).toEqual([1450, 180]);
     expect(lots.find(l => l.number === 143)?.reserve).toBe(250);
   });
-  test('Les encaissements sont au prix marteau, indépendants du versement vendeur', () => {
+  test('Les adjudications encaissées suivent les encaissements acheteurs, indépendants du versement vendeur', () => {
     const example = lots.map(lot => lot.id === 'm1' ? { ...lot, buyerHammerCollected: 1000 } : { ...lot, buyerHammerCollected: 0 });
     const summary = sellerSummary(example);
     expect(summary.gross).toBe(1630);
