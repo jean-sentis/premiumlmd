@@ -4,8 +4,10 @@
 
 @layer base {
   :root {
-    --seller-wall: 213 52% 18%;
+    --seller-wall: 222 47% 11%;
     --seller-wall-foreground: 0 0% 100%;
+    --seller-menu-ready: 142 71% 45%;
+    --seller-menu-pending: 27 96% 61%;
     --seller-positive: 153 42% 28%;
     --seller-positive-background: 150 30% 95%;
     --seller-notice: 36 78% 30%;
@@ -18,7 +20,7 @@
     --prototype-border: 0 0% 23%;
   }
   .dark {
-    --seller-wall: 213 52% 13%;
+    --seller-wall: 222 47% 11%;
     --seller-positive: 153 40% 70%;
     --seller-positive-background: 153 25% 15%;
     --seller-notice: 40 70% 70%;
@@ -39,6 +41,8 @@
   .seller-wall { background: hsl(var(--seller-wall)); color: hsl(var(--seller-wall-foreground)); }
   .seller-wall-button { justify-content: flex-start; color: inherit; min-height: 44px; }
   .seller-wall-button:hover, .seller-wall-active { background: hsl(var(--seller-wall-foreground) / .12); color: inherit; }
+  .seller-menu-ready { color: hsl(var(--seller-menu-ready)); }
+  .seller-menu-pending { color: hsl(var(--seller-menu-pending)); }
   .seller-new { color: hsl(var(--seller-new)); }
   .seller-updated { background: hsl(var(--seller-new-background)); border-left: 3px solid hsl(var(--seller-new)); }
   .seller-update-band { background: hsl(var(--seller-new-background)); color: hsl(var(--seller-new)); }

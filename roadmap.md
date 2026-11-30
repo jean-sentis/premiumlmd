@@ -1,4 +1,5 @@
 # Pages de démonstration
+- [x] Remonter Mes coordonnées en tête du menu vendeur, retirer Paramètres et reprendre le fond sombre et les repères verts/orange du menu acheteur.
 - [x] Ajouter les paramètres fictifs complets de Mme Marchand avec IBAN, Indivisions décoché, newsletter facultative et repères allumés/éteints dans le menu sombre ; modifications et isolation des deux scénarios vérifiées sur ordinateur et téléphone, 16 tests réussis.
 - [x] Simplifier le résumé vendeur en Total adjugés et Adjudications encaissées, au prix marteau uniquement ; supprimer la demande de net vendeur.
 - [x] Ajouter dans Compte le choix Acheteur / Vendeur, avec accès au suivi des objets confiés, sans modifier les comptes existants ; accès vérifié connecté, non connecté et sur téléphone.

@@ -21,7 +21,7 @@ export default function SellerProfileDialog({ open, onClose, profile, onSave }: 
   useEffect(() => { if (open) setDraft(profile); }, [open, profile]);
   return <Dialog open={open} onOpenChange={value => { if (!value) onClose(); }}>
     <DialogContent overlayClassName="z-[150]" className="seller-dialog z-[160] max-w-2xl max-h-[85dvh] overflow-y-auto">
-      <DialogTitle>Mes paramètres</DialogTitle>
+      <DialogTitle>Mes coordonnées</DialogTitle>
       <DialogDescription>Coordonnées et compte bancaire fictifs. Aucun changement n’est transmis à l’étude.</DialogDescription>
       <form className="space-y-6" onSubmit={event => { event.preventDefault(); onSave(draft); onClose(); }}>
         <section aria-labelledby="seller-contact-title">
