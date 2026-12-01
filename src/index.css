@@ -34,6 +34,20 @@
 }
 
 @layer components {
+  .account-invitation { animation: account-invitation-enter 650ms ease-out 900ms both; letter-spacing: 0; }
+  .account-invitation-target { outline: 1px solid hsl(var(--brand-secondary) / .55); outline-offset: 3px; }
+  .account-invitation-arrow { animation: account-invitation-point 2.4s ease-in-out 1.5s 4; }
+  @keyframes account-invitation-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes account-invitation-point {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .account-invitation, .account-invitation-arrow { animation: none; }
+  }
   .seller-page { letter-spacing: 0; }
   .seller-page h1, .seller-page h2 { letter-spacing: 0; }
   .seller-header-spacer { height: var(--header-main-height, 180px); }

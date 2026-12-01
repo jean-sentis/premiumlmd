@@ -1,4 +1,5 @@
 # Pages de démonstration
+- [x] Montrer l’accueil avec une invitation animée à cliquer sur Compte, sans ouverture automatique ; accès acheteur/vendeur vérifiés sur ordinateur et téléphone, aucune erreur d’exécution.
 - [x] Corriger la destination du QR code vendeur : lien vers le site consulté plutôt que la version publiée antérieure ; deux scénarios ouverts sur téléphone après code postal, 13 tests réussis.
 - [x] Déplacer les accès Acheteur / Vendeur dans le sous-menu Compte et retirer les boutons dédiés des pages du compte.
 - [x] Remonter Mes coordonnées en tête du menu vendeur, retirer Paramètres et reprendre le fond sombre et les repères verts/orange du menu acheteur.

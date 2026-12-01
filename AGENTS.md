@@ -10,6 +10,7 @@
 - Keep explicit demo withdrawals in `demo-publication.ts` and filter public sale lists with it; never delete sale or lot records to hide examples, so account histories and settled transactions remain intact.
 - Render the signed-out `/compte` entry with `ComptePublic`, reusing the existing auth provider and profiles; keep signed-in account sections and their access checks intact.
 - Keep buyer/seller entry links in the shared Header's Compte submenu on desktop and mobile, not in standalone account-page buttons; seller access stays linked to the isolated demonstration so navigation never changes account privileges.
+- Keep the home account invitation in the shared Header, with click-only account opening and reduced-motion support; never redirect account or shared seller URLs to home, so deliberate navigation remains intact.
 - Use `DemoPhone` and `InactiveSocial` for illustrative contacts and social content, so the demo cannot accidentally call a real number or open a fictitious account.
 - Keep seller demonstrations isolated in `seller-demo.ts` and `/vendre/suivre-mes-objets`, with public catalogue fixtures only: postal checks are demonstrative, not authorization, and decisions never write to account or database records.
 - Generate seller QR codes locally with scenario-only links on the current site's origin, never a hardcoded deployment, and seller PDF statements locally marked provisional, so sharing stays on the viewed version without exposing customer data or implying a settled net payment.
