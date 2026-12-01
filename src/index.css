@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --demo-invitation: 12 95% 63%;
+    --demo-invitation-foreground: 0 0% 8%;
+    --demo-invitation-shadow: 0 10px 24px hsl(0 0% 0% / .2);
     --seller-wall: 222 47% 11%;
     --seller-wall-foreground: 0 0% 100%;
     --seller-menu-ready: 142 71% 45%;
@@ -34,9 +37,12 @@
 }
 
 @layer components {
-  .account-invitation { animation: account-invitation-enter 650ms ease-out 900ms both; letter-spacing: 0; }
-  .account-invitation-target { outline: 1px solid hsl(var(--brand-secondary) / .55); outline-offset: 3px; }
+  .account-invitation { position: absolute; right: 0; top: 100%; margin-top: 16px; width: 288px; background: hsl(var(--demo-invitation)); color: hsl(var(--demo-invitation-foreground)); box-shadow: var(--demo-invitation-shadow); animation: account-invitation-enter 650ms ease-out 900ms both; letter-spacing: 0; }
+  .account-invitation-target { outline: 3px solid hsl(var(--demo-invitation)); outline-offset: 4px; }
   .account-invitation-arrow { animation: account-invitation-point 2.4s ease-in-out 1.5s 4; }
+  @media (max-width: 767px) {
+    .account-invitation { position: fixed; top: auto; bottom: 24px; right: 16px; max-width: calc(100vw - 32px); }
+  }
   @keyframes account-invitation-enter {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }

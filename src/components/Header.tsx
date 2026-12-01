@@ -134,9 +134,12 @@ const Header = ({
   const actionCounts = useUserActionCounts();
   const showAccountInvitation = location.pathname === "/" && !accountInvitationDismissed;
   const accountInvitation = showAccountInvitation && (
-    <div className="account-invitation pointer-events-none absolute right-0 top-full z-[110] mt-3 flex w-56 items-start gap-3 rounded-sm border border-brand-secondary/40 bg-background px-4 py-3 text-foreground shadow-sm" role="status">
-      <ArrowUp className="account-invitation-arrow mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" aria-hidden="true" />
-      <span className="text-sm leading-snug">Votre espace personnel<br /><span className="font-medium">Cliquez sur « Compte »</span></span>
+    <div className="account-invitation pointer-events-none z-[110] flex items-start gap-3 rounded-sm px-5 py-4" role="status">
+      <ArrowUp className="account-invitation-arrow mt-1 h-7 w-7 shrink-0" aria-hidden="true" />
+      <div className="flex flex-col gap-1">
+        <span className="text-xs font-bold uppercase">Démonstration</span>
+        <span className="text-base font-semibold leading-snug">Commencez ici :<br /><span className="whitespace-nowrap">cliquez sur « Compte »</span></span>
+      </div>
     </div>
   );
 
