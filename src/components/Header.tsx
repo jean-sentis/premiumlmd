@@ -135,11 +135,11 @@ const Header = ({
   const showAccountInvitation = location.pathname === "/" && !accountInvitationDismissed;
   const accountInvitation = showAccountInvitation && (
     <div className="account-invitation pointer-events-none z-[110] flex items-start gap-3 rounded-sm px-5 py-4" role="status">
-      <ArrowUp className="account-invitation-arrow mt-1 h-7 w-7 shrink-0" aria-hidden="true" />
       <div className="flex flex-col gap-1">
         <span className="text-xs font-bold uppercase">Démonstration</span>
         <span className="text-base font-semibold leading-snug">Commencez ici :<br /><span className="whitespace-nowrap">cliquez sur « Compte »</span></span>
       </div>
+      <ArrowUp className="account-invitation-arrow mt-1 h-7 w-7 shrink-0" aria-hidden="true" />
     </div>
   );
 

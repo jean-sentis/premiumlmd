@@ -37,7 +37,7 @@
 }
 
 @layer components {
-  .account-invitation { position: absolute; right: 0; top: 100%; margin-top: 16px; width: 288px; background: hsl(var(--demo-invitation)); color: hsl(var(--demo-invitation-foreground)); box-shadow: var(--demo-invitation-shadow); animation: account-invitation-enter 650ms ease-out 900ms both; letter-spacing: 0; }
+  .account-invitation { position: absolute; right: -8px; top: 100%; margin-top: 16px; width: 288px; background: hsl(var(--demo-invitation)); color: hsl(var(--demo-invitation-foreground)); box-shadow: var(--demo-invitation-shadow); animation: account-invitation-enter 650ms ease-out 900ms both; letter-spacing: 0; }
   .account-invitation-target { outline: 3px solid hsl(var(--demo-invitation)); outline-offset: 4px; }
   .account-invitation-arrow { animation: account-invitation-point 2.4s ease-in-out 1.5s 4; }
   @media (max-width: 767px) {
